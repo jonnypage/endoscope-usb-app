@@ -1,2 +1,155 @@
 # endoscope-usb-app
-Android USB UVC endoscope & webcam viewer built with React Native (Expo) and a custom Kotlin/libuvc native module.
+
+Android viewer for USB UVC endoscopes and webcams, built with React Native (Expo) and a custom Kotlin/libuvc native module.
+
+Plug a UVC camera into the phone's USB-C / OTG port and the app shows a live preview, lets you adjust the camera's hardware image controls, and saves photos and videos to the device gallery. It talks to the camera directly over USB Host, so it works with devices Android's own camera stack ignores.
+
+- **App name:** Endoscope Camera
+- **Android package:** `ca.jonnypage.endoscopecamera`
+- **Version:** 1.0.0
+- **Platform:** Android only (8.0 / API 26 and newer)
+- **Licence:** MIT
+
+## Features
+
+- Live preview from any USB Video Class (UVC) device, with auto-connect when a camera is plugged in
+- Device picker when more than one USB camera is attached
+- Resolution and format selection (MJPEG and YUYV), read from the camera's own descriptors
+- Hardware image controls where the camera exposes them: brightness, contrast, saturation, sharpness, hue, gamma, gain, white balance, focus and zoom, plus auto focus and reset to defaults
+- View transforms: rotate in 90° steps, mirror horizontally or vertically, fit or fill
+- Photo capture as JPEG, saved with the rotation and mirroring you see on screen
+- Video recording as H.264 MP4 (video only, no audio track)
+- Captures appear in the system gallery under `Pictures/EndoscopeCamera` and `Movies/EndoscopeCamera`
+
+## Specs
+
+| | |
+|---|---|
+| Expo SDK | 58 |
+| React Native | 0.88 (New Architecture, Hermes) |
+| React | 19.3 |
+| TypeScript | 6.0 |
+| Min / target / compile SDK | 26 / 36 / 37 |
+| Gradle | 9.4.1 |
+| Native camera library | [UVCCamera](https://github.com/cptskippy/UVCCamera) 1.0.0 (libuvc, libusb, libjpeg-turbo) |
+| Native ABIs with camera support | `arm64-v8a`, `armeabi-v7a` |
+| Default stream | 1280×720 MJPEG, falling back to 640×480 MJPEG, then the best the camera offers |
+| Photo output | JPEG, quality 95 |
+| Video output | H.264 in MP4, 30 fps, bitrate scaled to resolution (1.5 to 10 Mbps) |
+
+Permissions requested: `CAMERA` (Android requires it for USB video devices) and USB device access, which Android asks for the first time a camera is connected. Storage permissions apply only on Android 12 and older.
+
+## Requirements
+
+**To run the app**
+
+- An Android phone or tablet with USB Host (OTG) support, running Android 8.0 or newer
+- A UVC-compliant USB endoscope or webcam, and an OTG adapter if the camera is not USB-C
+
+**To build it**
+
+- Node.js 22.13 or newer
+- JDK 17
+- Android SDK with platform 37, build tools 37.0.0 and NDK 27.1.12297006 (Android Studio installs these)
+- A physical Android device. Emulators have no USB Host support, and the camera library ships no x86 binaries.
+
+The app cannot run in Expo Go because it contains custom native code.
+
+## Build and run
+
+```bash
+git clone https://github.com/jonnypage/endoscope-usb-app.git
+cd endoscope-usb-app
+npm install
+```
+
+### Development build
+
+With a device connected over USB debugging:
+
+```bash
+npm run android     # builds, installs and starts the dev client
+npm start           # start Metro on later runs
+```
+
+### Release APK (local)
+
+```bash
+cd android
+./gradlew assembleRelease
+```
+
+The APK is written to `android/app/build/outputs/apk/release/app-release.apk`. Install it with:
+
+```bash
+adb install -r android/app/build/outputs/apk/release/app-release.apk
+```
+
+> **Signing:** the release build type is currently signed with the debug keystore that ships in the repo. That is fine for sideloading and for attaching an APK to a GitHub release, but not for Google Play. Add your own keystore and signing config before publishing to a store.
+
+### Builds with EAS
+
+`eas.json` defines three profiles:
+
+```bash
+npx eas-cli@latest build --platform android --profile development   # dev client APK
+npx eas-cli@latest build --platform android --profile preview       # installable APK
+npx eas-cli@latest build --platform android --profile production    # AAB for Google Play
+```
+
+EAS needs an Expo account, and the project must be linked once with `npx eas-cli@latest init`.
+
+### Checks
+
+```bash
+npm run lint
+npx tsc --noEmit
+```
+
+## Project structure
+
+```
+App.tsx                      Main screen: preview, toolbar and capture buttons
+src/hooks/useUvcCamera.ts    Camera state, permissions and actions
+src/components/              Controls, resolution and capture preview modals
+modules/uvc-camera/          Local Expo module wrapping UVCCamera
+  src/                       TypeScript API (UvcCamera, UvcCameraView, types)
+  android/src/               Kotlin: controller, view, video recorder
+  android/m2/                Bundled Maven repo with the UVCCamera AAR
+LICENSES/                    Licence texts for bundled third-party code
+plugins/withUsbCamera.js     Config plugin: USB host manifest entries, device filter, min SDK 26
+android/                     Generated native project (committed)
+```
+
+The `android/` folder is generated by `npx expo prebuild` from `app.json` and the config plugin. Make native configuration changes in `app.json` or `plugins/withUsbCamera.js` so they survive a regenerate.
+
+## Releasing
+
+1. Bump `version` in `app.json` and `package.json`, and `android.versionCode` in `app.json`.
+2. Bring the native project in line: either run `npx expo prebuild --platform android`, or update `versionCode` and `versionName` in `android/app/build.gradle` by hand.
+3. Run the lint and type checks.
+4. Build the release APK and test it on a device with a real camera.
+5. Tag the commit (`git tag v1.0.0 && git push --tags`) and attach the APK to the GitHub release. Link to `THIRD_PARTY_NOTICES.md` in the release notes.
+
+## Known limitations
+
+- Android only. On iOS and web the camera view shows a placeholder.
+- Video recordings have no audio.
+- Only `arm64-v8a` and `armeabi-v7a` devices are supported by the camera library.
+- Which resolutions and image controls are available depends entirely on the camera. Many cheap endoscopes expose few or none.
+- Some phones do not supply enough USB power for cameras with built-in LEDs. A powered OTG hub usually fixes this.
+
+## Troubleshooting
+
+- **Camera not detected:** check that the phone supports USB OTG and that the adapter is the right way round, then tap *Scan USB Devices*.
+- **Black preview after connecting:** try a lower resolution or switch between MJPEG and YUYV in the resolution menu.
+- **Permission prompt keeps returning:** grant the Camera permission in Android settings, then reconnect the camera and accept the USB access dialog.
+- **Native build fails after moving or renaming the project folder:** delete `android/app/.cxx`, `android/app/build`, `android/build` and `android/.gradle`, then rebuild.
+
+## Credits and licences
+
+- The code in this project is released under the [MIT License](LICENSE).
+- USB video support comes from [UVCCamera](https://github.com/cptskippy/UVCCamera), originally by saki (serenegiant) and maintained by The UVCCamera Project, under the Apache License 2.0. A prebuilt copy is bundled in `modules/uvc-camera/android/m2`.
+- That library includes libuvc (BSD), libusb (LGPL 2.1), libjpeg-turbo (IJG/BSD/zlib) and RapidJSON (MIT). This software is based in part on the work of the Independent JPEG Group.
+- Full attributions and licence texts are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the [LICENSES](LICENSES) folder. Include both when you redistribute a build.
+- Built with [Expo](https://expo.dev) and [React Native](https://reactnative.dev).

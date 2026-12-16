@@ -1,4 +1,4 @@
-package com.iversoft.endoscopecamera
+package ca.jonnypage.endoscopecamera
 
 import android.app.Application
 import android.content.res.Configuration

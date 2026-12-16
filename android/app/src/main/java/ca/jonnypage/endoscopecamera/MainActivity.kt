@@ -1,4 +1,4 @@
-package com.iversoft.endoscopecamera
+package ca.jonnypage.endoscopecamera
 
 import android.os.Build
 import android.os.Bundle
