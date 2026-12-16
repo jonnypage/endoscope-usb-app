@@ -1,0 +1,3 @@
+-keep class com.serenegiant.usb.** { *; }
+-keep interface com.serenegiant.usb.** { *; }
+-keep class expo.modules.uvccamera.** { *; }

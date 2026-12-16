@@ -1,0 +1,98 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.github.cptskippy.uvccamera",
+    "module": "lib",
+    "version": "1.0.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.13"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "lib-1.0.0.aar",
+          "url": "lib-1.0.0.aar",
+          "size": 605025,
+          "sha512": "80473f79e9cac4a3db0dcb496df313d79fddbe1bc5301fb42faeed5f6b19f5ccc33f8fcbc19a8715d2edc23720dade6e56b097bfcb9ab652290b170b8406d7c2",
+          "sha256": "0a7dae0431bc307df6e2b9d668d78419eac8bb5bd3052d8969e1827370d47b77",
+          "sha1": "ab524568c810e7d67c80553cd3caa7fae539557a",
+          "md5": "ed30c6ec93eab7009780a574d549f8d4"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "lib-1.0.0.aar",
+          "url": "lib-1.0.0.aar",
+          "size": 605025,
+          "sha512": "80473f79e9cac4a3db0dcb496df313d79fddbe1bc5301fb42faeed5f6b19f5ccc33f8fcbc19a8715d2edc23720dade6e56b097bfcb9ab652290b170b8406d7c2",
+          "sha256": "0a7dae0431bc307df6e2b9d668d78419eac8bb5bd3052d8969e1827370d47b77",
+          "sha1": "ab524568c810e7d67c80553cd3caa7fae539557a",
+          "md5": "ed30c6ec93eab7009780a574d549f8d4"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "lib-1.0.0-sources.jar",
+          "url": "lib-1.0.0-sources.jar",
+          "size": 42331,
+          "sha512": "d04ed774f351895e56a3e17260ba2e1022902b2716913d467994f946aa5c41c268b166b224c165f8d757b8920fb755621c09fe53b59eb9dc45173ef74273ad21",
+          "sha256": "bfd952ea45f716ef8abb10d54d2530d3c5fc1f72c7a046eda29096545503d857",
+          "sha1": "e85b87c03f983e77e7c396e10679e7d981c3e6c5",
+          "md5": "5a7a35cdfe89ec61c4b1a2a62b1ef0f4"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "lib-1.0.0-javadoc.jar",
+          "url": "lib-1.0.0-javadoc.jar",
+          "size": 353199,
+          "sha512": "d531b335b11cb57c661b98c3c30a1540416bd0cd1ce1ee69b20c04a672f6f037ec4d55d567b30a950827c22069541f2ce97c957f267b347884fbc127c4f4181b",
+          "sha256": "48fdc7fc155f887b3ae2152f76758b9886492e0868bd0eabd74c848b0ce617a0",
+          "sha1": "c136f1a35d83a62f30c6d035246a99faf206008c",
+          "md5": "05e52c288ede2db56bcbaccfa083f591"
+        }
+      ]
+    }
+  ]
+}

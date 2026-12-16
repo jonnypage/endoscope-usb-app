@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- UVC Interface Association Descriptor (most USB endoscopes & webcams) -->
+  <usb-device class="239" subclass="2" />
+  <!-- Direct USB Video Class devices -->
+  <usb-device class="14" />
+</resources>

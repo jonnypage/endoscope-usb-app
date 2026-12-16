@@ -1,0 +1,31 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+expoModule {
+  canBePublished false
+}
+
+group = "expo.modules.uvccamera"
+version = "1.0.0"
+
+repositories {
+  maven {
+    url uri("$projectDir/m2")
+  }
+}
+
+android {
+  namespace "expo.modules.uvccamera"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+    consumerProguardFiles "consumer-rules.pro"
+  }
+}
+
+dependencies {
+  implementation "com.github.cptskippy.uvccamera:lib:1.0.0"
+  implementation "androidx.core:core-ktx:1.15.0"
+}
